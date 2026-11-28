@@ -13,6 +13,14 @@ button{font:inherit;cursor:pointer;border:0}.wrap{width:min(920px,92%);margin:au
 
 .vaultPanel{max-width:760px;margin:auto}.vaultTools{display:flex;gap:10px;flex-wrap:wrap;justify-content:center;margin:16px 0}.vaultTools .vaultGallery{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:14px;margin-top:20px}.vaultItem{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:12px;overflow:hidden}.vaultItem img,.vaultItem video{width:100%;max-height:240px;object-fit:contain;border-radius:12px;background:#eee}.vaultItem p{white-space:pre-wrap;overflow-wrap:anywhere}.vaultInput{display:block;width:100%;max-width:420px;margin:10px auto;padding:13px;border:1px solid var(--line);border-radius:12px;background:var(--card);color:var(--ink)}
 
+
+.reviewStars{display:flex;flex-direction:row-reverse;justify-content:center;gap:8px;flex-wrap:wrap}
+.reviewStars label{cursor:pointer}
+.reviewStars input{position:absolute;opacity:0;width:1px;height:1px}
+.reviewStars span{font-size:clamp(2rem,8vw,2.8rem);color:#d9b7c6;transition:.15s}
+.reviewStars label:has(input:checked) span,.reviewStars label:has(input:checked)~label span{color:#e6a23c}
+.reviewStars label:has(input:focus-visible) span{outline:2px solid var(--accent);outline-offset:3px;border-radius:5px}
+
 </style>
 </head>
 <body>
@@ -82,7 +90,7 @@ button{font:inherit;cursor:pointer;border:0}.wrap{width:min(920px,92%);margin:au
  <div class="envelopeArea"><div class="envelope" id="envelope" onclick="openEnvelope()"><div class="envBody"></div><div class="envNote">A little note for my favourite choti behen 🤍</div><div class="envFlap"></div></div>
  <button class="btn secondary" onclick="openEnvelope()">Open letter</button></div>
  <div class="letter hidden" id="mainLetter">
- <strong>Dear Nehu, meri pyaari choti bhen 🤍</strong><br><br>
+ <strong>Deear Nehu, meri pyaari little little { BANDARIYA ] bhen 🤍</strong><br><br>
  I know meri kuch baaton aur behaviour se tujhe hurt hua hai...!! I'm genuinely sorry... Mera intention kabhi tujhe hurt karne ka nii tha, but I understand that impact matters more than intention.<br><br>
  Tu mere liye important hai, and our bond means a lot to me. Main perfect bhai niii hoon; mujhse galtiyan hoti hai im not ai  but I'll try to listen better, understand you and improve my behaviour.<br><br>
  I don't expect you to forgive me immediately or reply before you're ready.....Take your time.... Your feelings matter, and I respect that... & i wnt ki apn phele jaise vibe kare youhhh are my soul sisterrr paglii....<br><br>
@@ -149,6 +157,30 @@ A bond should feel safe, kind and respectful. I'll do my part to make it that wa
  <p id="finalMsg" class="lead"></p>
 </section>
 
+
+<section class="section" id="reviewSection">
+ <div class="card" style="max-width:760px;margin:auto">
+  <h2>Leave a little review 💌</h2>
+  <p class="sub">If you feel like sharing, tell Bhai what you thought of this little website. Your honest feedback is welcome — no pressure at all.</p>
+  <form id="reviewForm">
+   <label style="display:block;text-align:center;font-weight:bold;margin:18px 0 10px">Your rating</label>
+   <div class="reviewStars" role="radiogroup" aria-label="Choose a star rating">
+    <label><input type="radio" name="rating" value="1" required><span>★</span></label>
+    <label><input type="radio" name="rating" value="2"><span>★</span></label>
+    <label><input type="radio" name="rating" value="3"><span>★</span></label>
+    <label><input type="radio" name="rating" value="4"><span>★</span></label>
+    <label><input type="radio" name="rating" value="5"><span>★</span></label>
+   </div>
+   <label for="reviewText" style="display:block;font-weight:bold;margin:18px 0 8px">Your review</label>
+   <textarea id="reviewText" class="vaultInput" style="max-width:none;min-height:130px" maxlength="1500" placeholder="Write whatever you honestly feel..." required></textarea>
+   <div style="text-align:center;margin-top:16px">
+    <button class="btn" id="reviewSubmit" type="submit">Send my review 🤍</button>
+   </div>
+   <p class="small" id="reviewStatus" role="status" aria-live="polite" style="text-align:center;margin-top:14px">Your review will be emailed to Bhai when you choose to submit it.</p>
+  </form>
+ </div>
+</section>
+
 <section class="section">
  <div class="card">
   <h2>Did you open my page? 🤍</h2>
@@ -208,7 +240,26 @@ let vaultReady=restoreVault();
 // Husn plays through the embedded official YouTube player above.
 // OPTIONAL acknowledgement: add a Google Apps Script Web App URL below.
 // The visitor is told what the button does. No visitor identity, location or browsing data is collected.
-const ACK_URL="https://script.google.com/macros/s/AKfycbySrl8aO9HmTFUNzSz_Ws-IANmjfbhb26R_o32wHqYVeMROdMd4WLVepy8sEuzhYUw/exec";
+const ACK_URL="https://script.google.com/macros/s/AKfycbxB8Tiz-K-EQFPLTrH3r40NNBYdexd70FxHT_gMCuAcqSSVuxnpt56fVuPhOn0hN3k/exec";
+
+// Voluntary review form. The Google Apps Script must also be updated for this event.
+document.getElementById('reviewForm').addEventListener('submit', async function(event){
+ event.preventDefault();
+ const status=document.getElementById('reviewStatus');
+ const submit=document.getElementById('reviewSubmit');
+ const rating=document.querySelector('input[name="rating"]:checked');
+ const review=document.getElementById('reviewText').value.trim();
+ if(!rating||!review){status.textContent='Please choose a rating and write a short review.';return;}
+ submit.disabled=true;submit.textContent='Sending...';status.textContent='Sending your review...';
+ try{
+  await fetch(ACK_URL,{method:'POST',mode:'no-cors',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({event:'nehu_review',rating:Number(rating.value),review:review,page:'Nehu website review'})});
+  status.textContent='Thank you for sharing your thoughts! 🤍 Your review request was sent.';
+  document.getElementById('reviewText').value='';
+  document.querySelectorAll('input[name="rating"]').forEach(input=>input.checked=false);
+ }catch(error){status.textContent='Could not send right now. Please check your connection and try again.';}
+ finally{submit.disabled=false;submit.textContent='Send my review 🤍';}
+});
+
 function sendOpened(){const s=document.getElementById('openedStatus');
 fetch(ACK_URL,{method:'POST',mode:'no-cors',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({event:'nehu_opened',page:'Sorry Nehu'})});
 s.textContent='Thank you — your confirmation request was sent. If the connection is working, Bhai will receive an email. 🤍'}
