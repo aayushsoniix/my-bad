@@ -10,11 +10,14 @@
 body.dark{--bg:#211722;--card:#302232;--ink:#ffe7f1;--muted:#d9afc2;--accent:#e58bb2;--accent2:#bc7899;--line:#68465a;--shadow:0 14px 40px #0005}
 *{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--bg);color:var(--ink);font-family:Georgia,'Trebuchet MS',sans-serif;transition:.3s;background-image:radial-gradient(#f6b8d1 1px,transparent 1px);background-size:24px 24px}
 button{font:inherit;cursor:pointer;border:0}.wrap{width:min(920px,92%);margin:auto}.top{display:flex;justify-content:space-between;align-items:center;padding:18px 0}.brand{font-weight:bold;letter-spacing:.4px}.pill,.btn{border-radius:999px;padding:11px 17px;background:var(--accent);color:white;box-shadow:var(--shadow)}.btn.secondary{background:var(--card);color:var(--ink);border:1px solid var(--line)}.hero{min-height:78vh;display:grid;place-items:center;text-align:center;padding:35px 0}.heroCard,.card{background:var(--card);border:1px solid var(--line);border-radius:28px;padding:clamp(22px,5vw,42px);box-shadow:var(--shadow)}.heroCard{max-width:720px;width:100%;position:relative;overflow:hidden}.bow{font-size:54px;animation:bob 2.5s infinite}.eyebrow{color:var(--muted);letter-spacing:2px;text-transform:uppercase;font-size:12px}.hero h1{font-size:clamp(2.2rem,7vw,4.5rem);color:var(--accent);margin:12px 0}.lead{font-size:1.1rem;line-height:1.8;color:var(--muted)}.section{padding:38px 0}.section h2{text-align:center;font-size:clamp(1.6rem,4vw,2.3rem);margin:0 0 9px}.sub{text-align:center;color:var(--muted);margin:0 auto 25px;line-height:1.7}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:15px}.tile{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:20px;box-shadow:var(--shadow)}.tile h3{margin:7px 0;color:var(--accent)}.tile p{line-height:1.65;color:var(--muted)}.letter{max-width:700px;margin:auto;background:var(--card);border:1px dashed var(--accent2);border-radius:22px;padding:25px;line-height:1.9;white-space:pre-line}.envelopeArea{text-align:center;padding:20px}.envelope{width:min(290px,80vw);height:180px;margin:18px auto;position:relative;cursor:pointer;perspective:700px}.envBody{position:absolute;inset:35px 0 0;background:#f5a9c8;border-radius:8px 8px 14px 14px;box-shadow:var(--shadow)}.envFlap{position:absolute;top:35px;left:0;width:0;height:0;border-left:145px solid transparent;border-right:145px solid transparent;border-top:105px solid #e879a8;transform-origin:top;transition:.7s;z-index:3}.envNote{position:absolute;left:8%;right:8%;top:15px;height:125px;background:#fffafd;border-radius:8px;display:grid;place-items:center;padding:12px;transition:.7s;z-index:2;color:#9c5275}.envelope.open .envFlap{transform:rotateX(180deg);z-index:1}.envelope.open .envNote{transform:translateY(-78px);z-index:4}.timeline{max-width:680px;margin:auto;border-left:3px solid var(--accent2);padding-left:22px}.event{position:relative;margin:0 0 22px;background:var(--card);border:1px solid var(--line);padding:16px;border-radius:16px}.event:before{content:'♡';position:absolute;left:-36px;top:12px;color:var(--accent);font-size:22px}.small{font-size:.88rem;color:var(--muted);line-height:1.6}.question{font-weight:bold;margin:14px 0}.choice{display:block;width:100%;text-align:left;padding:12px 15px;margin:8px 0;border:1px solid var(--line);border-radius:13px;background:var(--card);color:var(--ink)}.choice:hover{border-color:var(--accent)}.result{min-height:26px;color:var(--accent);font-weight:bold}.footer{text-align:center;padding:35px 0 55px;color:var(--muted)}.float{position:fixed;bottom:-40px;z-index:0;pointer-events:none;animation:rise linear forwards;opacity:.7}@keyframes rise{to{transform:translateY(-110vh) rotate(300deg);opacity:0}}@keyframes bob{50%{transform:translateY(-8px) rotate(4deg)}}.hidden{display:none!important}.reason{cursor:pointer}.reason .detail{display:none}.reason.revealed .detail{display:block}.gift{font-size:30px}.confetti{position:fixed;top:-15px;width:9px;height:13px;z-index:99;animation:fall 2.8s linear forwards;pointer-events:none}@keyframes fall{to{transform:translateY(110vh) rotate(720deg);opacity:0}}
+
+.vaultPanel{max-width:760px;margin:auto}.vaultTools{display:flex;gap:10px;flex-wrap:wrap;justify-content:center;margin:16px 0}.vaultTools .vaultGallery{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:14px;margin-top:20px}.vaultItem{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:12px;overflow:hidden}.vaultItem img,.vaultItem video{width:100%;max-height:240px;object-fit:contain;border-radius:12px;background:#eee}.vaultItem p{white-space:pre-wrap;overflow-wrap:anywhere}.vaultInput{display:block;width:100%;max-width:420px;margin:10px auto;padding:13px;border:1px solid var(--line);border-radius:12px;background:var(--card);color:var(--ink)}
+
 </style>
 </head>
 <body>
 <div class="wrap">
-<header class="top"><div class="brand">🎀 A little page for Nehu</div><button class="pill" id="themeBtn" onclick="toggleTheme()">🌙 Dark mode</button></header>
+<header class="top"><div class="brand">🎀 A little page for Nehu</div><div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;justify-content:flex-end"><a class="pill" href="#privateVault" style="text-decoration:none">🔐 Memories</a><button class="pill" id="themeBtn" onclick="toggleTheme()">🌙 Dark mode</button></div></header>
 <main>
 <section class="hero">
  <div class="heroCard">
@@ -26,15 +29,38 @@ button{font:inherit;cursor:pointer;border:0}.wrap{width:min(920px,92%);margin:au
  </div>
 </section>
 
+<section class="section" id="privateVault">
+ <h2>Our Little Memories 🔐</h2>
+ <p class="sub">A private encrypted keepsake space. Add photos, videos and notes, then export your encrypted vault file to keep it safe.</p>
+ <div class="card vaultPanel" id="vaultLocked">
+  <div class="eyebrow" style="text-align:center">PRIVATE MEMORY VAULT</div>
+  <p class="lead" style="text-align:center;font-size:1rem">Enter your vault password to create or unlock your memories.</p>
+  <input class="vaultInput" id="vaultPassword" type="password" autocomplete="current-password" placeholder="Enter vault password">
+  <div class="vaultTools"><button class="btn" onclick="unlockVault()">Unlock / Create vault 🔒</button><label class="btn secondary" for="vaultImportLocked">Import encrypted vault</label><input id="vaultImportLocked" type="file" accept=".vault,application/octet-stream" hidden onchange="importVault(this)"></div>
+  <p class="small" id="vaultStatus" role="status" style="text-align:center">First time? Enter your chosen password, then tap Unlock / Create vault. Keep it private.</p>
+ </div>
+ <div class="card vaultPanel hidden" id="vaultOpen">
+  <div style="text-align:center"><div class="bow">🗝️</div><h3>Unlocked — Our Little Memories 🤍</h3><p class="small">Memories stay in this browser session until you export them. Export the encrypted vault after adding or changing anything.</p></div>
+  <label class="small" for="memoryFiles">Add photos or videos</label>
+  <input class="vaultInput" id="memoryFiles" type="file" accept="image/*,video/*" multiple>
+  <input class="vaultInput" id="memoryTitle" type="text" maxlength="80" placeholder="Memory title (optional)">
+  <textarea class="vaultInput" id="memoryNote" rows="3" maxlength="1000" placeholder="Write a little note or date (optional)"></textarea>
+  <div class="vaultTools"><button class="btn" onclick="addVaultMemory()">Add to vault +</button><button class="btn secondary" onclick="exportVault()">Export encrypted vault ⬇</button><label class="btn secondary" for="vaultImportOpen">Import / replace vault</label><input id="vaultImportOpen" type="file" accept=".vault,application/octet-stream" hidden onchange="importVault(this)"><button class="btn secondary" onclick="lockVault()">Lock vault</button></div>
+  <p class="small" id="vaultOpenStatus" role="status" style="text-align:center"></p>
+  <div class="vaultGallery" id="vaultGallery"></div>
+ </div>
+ <p class="small" style="text-align:center;margin-top:12px">Security note: the website stores only encrypted vault data when you export it. Never add unencrypted private photos to the public GitHub repository. Use a strong password and keep a backup of the .vault file.</p>
+</section>
+
 <section class="section" id="envelopeSection">
  <h2>A letter for you 💌</h2><p class="sub">Tap the envelope to open it.</p>
  <div class="envelopeArea"><div class="envelope" id="envelope" onclick="openEnvelope()"><div class="envBody"></div><div class="envNote">A little note for my favourite choti behen 🤍</div><div class="envFlap"></div></div>
  <button class="btn secondary" onclick="openEnvelope()">Open letter</button></div>
  <div class="letter hidden" id="mainLetter">
- <strong>Dear Nehu, meri pyaari choti behenn 🤍</strong><br><br>
- I know meri kuch baaton aur behaviour se tujhe hurt hua hoga. I'm genuinely sorry. Mera intention kabhi tujhe hurt karne ka nahi tha, but I understand that impact matters more than intention.<br><br>
- Tu mere liye important hai, and our bond means a lot to me. Main perfect bhai nahi hoon; mujhse galtiyan hoti hain, but I'll try to listen better, understand you and improve my behaviour.<br><br>
- I don't expect you to forgive me immediately or reply before you're ready. Take your time. Your feelings matter, and I respect that.<br><br>
+ <strong>Dear Nehu, meri pyaari choti bhen 🤍</strong><br><br>
+ I know meri kuch baaton aur behaviour se tujhe hurt hua hai...!! I'm genuinely sorry... Mera intention kabhi tujhe hurt karne ka nii tha, but I understand that impact matters more than intention.<br><br>
+ Tu mere liye important hai, and our bond means a lot to me. Main perfect bhai niii hoon; mujhse galtiyan hoti hai im not ai  but I'll try to listen better, understand you and improve my behaviour.<br><br>
+ I don't expect you to forgive me immediately or reply before you're ready.....Take your time.... Your feelings matter, and I respect that... & i wnt ki apn phele jaise vibe kare youhhh are my soul sisterrr paglii....<br><br>
  <strong>I'm really, really sorry, Nehu. 🤍</strong><br><br>
  Yours,<br>Your Nalayak Bhai 🥺🎀
  </div>
@@ -106,6 +132,9 @@ A bond should feel safe, kind and respectful. I'll do my part to make it that wa
   <p class="small" id="openedStatus">Your choice — you don't have to send a confirmation.</p>
  </div>
 </section>
+
+
+
 </main>
 <footer class="footer">Made with sincerity, by your Nalayak Bhai 🎀<br><span class="small">A little apology, with respect and no pressure.</span><br><button class="btn secondary" onclick="toggleMusic()" id="musicBtn">♫ Play soft instrumental</button></footer>
 </div>
@@ -122,16 +151,38 @@ function nextQuestion(){qi=(qi+1)%qs.length;renderQ()}renderQ();
 let score=0;function catchHeart(){if(score<10)score++;document.getElementById('heartCount').textContent='♡ '+score+' / 10';if(score===10)document.getElementById('gameResult').textContent='You collected all the hearts! Well done Nehu! 🎀'}
 function floatThing(){const e=document.createElement('div');e.className='float';e.textContent=['💗','🌸','💕','🌹','🎀'][Math.floor(Math.random()*5)];e.style.left=Math.random()*100+'vw';e.style.fontSize=(17+Math.random()*20)+'px';e.style.animationDuration=(6+Math.random()*5)+'s';document.body.appendChild(e);setTimeout(()=>e.remove(),11000)}setInterval(floatThing,650);
 function celebrate(){document.getElementById('finalMsg').textContent='Sending you kindness, patience and pink sparkles, Nehu! 💗';for(let i=0;i<75;i++){const e=document.createElement('div');e.className='confetti';e.textContent=['💗','✨','🌸','🎀'][i%4];e.style.left=Math.random()*100+'vw';e.style.animationDelay=Math.random()*.8+'s';document.body.appendChild(e);setTimeout(()=>e.remove(),4000)}}
+
+// Encrypted memory vault. AES-GCM with a PBKDF2-derived key; the password is never embedded in the site.
+let vaultItems=[],vaultSalt=null,vaultKey=null;
+const enc=new TextEncoder(),dec=new TextDecoder();
+function b64(bytes){let bin='';bytes.forEach(x=>bin+=String.fromCharCode(x));return btoa(bin)}
+function un64(s){return Uint8Array.from(atob(s),c=>c.charCodeAt(0))}
+async function deriveVaultKey(password,salt){const material=await crypto.subtle.importKey('raw',enc.encode(password),'PBKDF2',false,['deriveKey']);return crypto.subtle.deriveKey({name:'PBKDF2',salt,iterations:310000,hash:'SHA-256'},material,{name:'AES-GCM',length:256},false,['encrypt','decrypt'])}
+async function unlockVault(){const pass=document.getElementById('vaultPassword').value;if(!pass){vaultMsg('Enter your password first.');return}if(!window.crypto?.subtle){vaultMsg('Secure encryption needs a modern browser (HTTPS).');return}
+ try{if(!vaultSalt){vaultSalt=crypto.getRandomValues(new Uint8Array(16));vaultKey=await deriveVaultKey(pass,vaultSalt);vaultItems=[];}else{vaultKey=await deriveVaultKey(pass,vaultSalt);if(window._vaultCipher){const plain=await crypto.subtle.decrypt({name:'AES-GCM',iv:un64(window._vaultCipher.iv)},vaultKey,un64(window._vaultCipher.data));vaultItems=JSON.parse(dec.decode(plain));}}
+ document.getElementById('vaultLocked').classList.add('hidden');document.getElementById('vaultOpen').classList.remove('hidden');renderVault();document.getElementById('vaultPassword').value='';document.getElementById('vaultOpenStatus').textContent='Vault unlocked. Add memories, then export the encrypted file.';
+ }catch(e){vaultKey=null;vaultMsg('Could not unlock. Check the password and try again.');}}
+function vaultMsg(t){document.getElementById('vaultStatus').textContent=t}
+async function addVaultMemory(){if(!vaultKey)return;const files=[...document.getElementById('memoryFiles').files];const title=document.getElementById('memoryTitle').value.trim();const note=document.getElementById('memoryNote').value.trim();if(!files.length&&!note&&!title){document.getElementById('vaultOpenStatus').textContent='Choose a photo/video or add a note first.';return}
+ let total=files.reduce((a,f)=>a+f.size,0);if(total>15*1024*1024){document.getElementById('vaultOpenStatus').textContent='Please add up to 15 MB of media at a time. Large videos may not fit in a browser vault.';return}
+ try{const media=[];for(const f of files){const data=await new Promise((res,rej)=>{const r=new FileReader();r.onload=()=>res(r.result);r.onerror=rej;r.readAsDataURL(f)});media.push({name:f.name,type:f.type,data})}
+ vaultItems.push({title:title||'A little memory',note,created:new Date().toLocaleDateString(),media});renderVault();document.getElementById('memoryFiles').value='';document.getElementById('memoryTitle').value='';document.getElementById('memoryNote').value='';document.getElementById('vaultOpenStatus').textContent='Added to this session. Tap Export encrypted vault to save your changes.';
+ }catch(e){document.getElementById('vaultOpenStatus').textContent='Could not read that file. Try a smaller image or video.'}}
+function renderVault(){const g=document.getElementById('vaultGallery');g.innerHTML='';vaultItems.forEach((m,i)=>{const d=document.createElement('article');d.className='vaultItem';const h=document.createElement('h3');h.textContent=m.title||'A little memory';d.appendChild(h);const date=document.createElement('div');date.className='small';date.textContent=m.created||'';d.appendChild(date);(m.media||[]).forEach(f=>{const el=document.createElement(f.type.startsWith('video/')?'video':'img');el.src=f.data;if(el.tagName==='VIDEO')el.controls=true;else el.alt=f.name||'Private memory';d.appendChild(el)});const p=document.createElement('p');p.textContent=m.note||'';d.appendChild(p);const del=document.createElement('button');del.className='btn secondary';del.textContent='Remove';del.onclick=()=>{vaultItems.splice(i,1);renderVault();document.getElementById('vaultOpenStatus').textContent='Removed from this session. Export to save the change.'};d.appendChild(del);g.appendChild(d)})}
+async function exportVault(){if(!vaultKey)return;try{const iv=crypto.getRandomValues(new Uint8Array(12));const plain=enc.encode(JSON.stringify(vaultItems));const cipher=await crypto.subtle.encrypt({name:'AES-GCM',iv},vaultKey,plain);const file={format:'nehu-memory-vault-v1',salt:b64(vaultSalt),iv:b64(iv),data:b64(new Uint8Array(cipher))};const blob=new Blob([JSON.stringify(file)],{type:'application/octet-stream'});const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='our-little-memories.vault';a.click();URL.revokeObjectURL(a.href);window._vaultCipher={iv:b64(iv),data:b64(new Uint8Array(cipher))};document.getElementById('vaultOpenStatus').textContent='Encrypted vault exported. Keep this .vault file safe.'}catch(e){document.getElementById('vaultOpenStatus').textContent='Export failed. Try fewer or smaller files.'}}
+async function importVault(input){const f=input.files?.[0];if(!f)return;try{const obj=JSON.parse(await f.text());if(obj.format!=='nehu-memory-vault-v1')throw Error('bad file');vaultSalt=un64(obj.salt);window._vaultCipher={iv:obj.iv,data:obj.data};vaultKey=null;vaultItems=[];document.getElementById('vaultLocked').classList.remove('hidden');document.getElementById('vaultOpen').classList.add('hidden');document.getElementById('vaultPassword').value='';vaultMsg('Encrypted vault loaded. Enter its password and tap Unlock / Create vault.');}catch(e){vaultMsg('That does not look like a valid .vault file.');}input.value=''}
+function lockVault(){vaultItems=[];vaultKey=null;document.getElementById('vaultGallery').innerHTML='';document.getElementById('vaultOpen').classList.add('hidden');document.getElementById('vaultLocked').classList.remove('hidden');document.getElementById('vaultPassword').value='';vaultMsg('Vault locked. Your exported .vault file is unchanged.')}
+
 // Gentle original synthesized instrumental; starts only after the visitor taps Play.
 let ctx=null,playing=false,timer=null,n=0;const melody=[261.63,329.63,392,329.63,293.66,349.23,440,349.23,261.63,329.63,392,440];
 function note(){if(!playing)return;const o=ctx.createOscillator(),g=ctx.createGain();o.type='sine';o.frequency.value=melody[n++%melody.length];g.gain.setValueAtTime(.0001,ctx.currentTime);g.gain.exponentialRampToValueAtTime(.035,ctx.currentTime+.12);g.gain.exponentialRampToValueAtTime(.0001,ctx.currentTime+1);o.connect(g);g.connect(ctx.destination);o.start();o.stop(ctx.currentTime+1.05)}
 async function toggleMusic(){if(!ctx)ctx=new(window.AudioContext||window.webkitAudioContext)();if(!playing){await ctx.resume();playing=true;note();timer=setInterval(note,650);document.getElementById('musicBtn').textContent='Ⅱ Pause instrumental'}else{playing=false;clearInterval(timer);document.getElementById('musicBtn').textContent='♫ Play soft instrumental'}}
 // OPTIONAL acknowledgement: add a Google Apps Script Web App URL below.
 // The visitor is told what the button does. No visitor identity, location or browsing data is collected.
-const ACK_URL="PASTE_YOUR_GOOGLE_APPS_SCRIPT_WEB_APP_URL_HERE";
-function sendOpened(){const s=document.getElementById('openedStatus');if(!ACK_URL.startsWith('https://script.google.com/')){s.textContent='The confirmation feature is not connected yet. You can still enjoy the page 💗';return}
-fetch(ACK_URL,{method:'POST',mode:'no-cors',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({event:'Nehu voluntarily confirmed she opened the page',page:'Sorry Nehu'})});
-s.textContent='Thank you — your confirmation was sent if the connection succeeded. 🤍'}
+const ACK_URL="https://script.google.com/macros/s/AKfycbySrl8aO9HmTFUNzSz_Ws-IANmjfbhb26R_o32wHqYVeMROdMd4WLVepy8sEuzhYUw/exec";
+function sendOpened(){const s=document.getElementById('openedStatus');
+fetch(ACK_URL,{method:'POST',mode:'no-cors',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({event:'nehu_opened',page:'Sorry Nehu'})});
+s.textContent='Thank you — your confirmation request was sent. If the connection is working, Bhai will receive an email. 🤍'}
 </script>
 </body>
 </html>
