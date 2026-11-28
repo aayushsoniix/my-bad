@@ -29,6 +29,31 @@ button{font:inherit;cursor:pointer;border:0}.wrap{width:min(920px,92%);margin:au
  </div>
 </section>
 
+
+<section class="section" id="husnMusic">
+ <div class="card" style="max-width:760px;margin:auto;text-align:center;overflow:hidden">
+  <div class="bow">🎧</div>
+  <div class="eyebrow">A little song for you</div>
+  <h2 style="color:var(--accent);margin-top:10px">Husn 🤍</h2>
+  <p class="sub" style="margin-bottom:18px">A little music moment, just for you, Nehu.</p>
+  <p class="small" style="margin:14px 0 12px">A little part of your favourite song, right here 🤍</p>
+  <div style="width:100%;max-width:560px;margin:0 auto;overflow:hidden;border-radius:18px;box-shadow:var(--shadow);border:1px solid var(--line)">
+   <div style="position:relative;width:100%;padding-top:56.25%">
+    <iframe
+     src="https://www.youtube.com/embed/gJLVTKhTnog?start=47&end=78&controls=1&playsinline=1&rel=0"
+     title="Anuv Jain - Husn (official video excerpt)"
+     style="position:absolute;inset:0;width:100%;height:100%;border:0"
+     allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+     referrerpolicy="strict-origin-when-cross-origin"
+     allowfullscreen>
+    </iframe>
+   </div>
+  </div>
+  <p class="small" style="margin-top:12px">Press Play to listen here — no need to leave the website 🎧</p>
+  </div>
+ </div>
+</section>
+
 <section class="section" id="privateVault">
  <h2>Our Little Memories 🔐</h2>
  <p class="sub">A private encrypted keepsake space. Your encrypted vault is saved on this device automatically. Export a backup whenever you like.</p>
@@ -61,8 +86,8 @@ button{font:inherit;cursor:pointer;border:0}.wrap{width:min(920px,92%);margin:au
  I know meri kuch baaton aur behaviour se tujhe hurt hua hai...!! I'm genuinely sorry... Mera intention kabhi tujhe hurt karne ka nii tha, but I understand that impact matters more than intention.<br><br>
  Tu mere liye important hai, and our bond means a lot to me. Main perfect bhai niii hoon; mujhse galtiyan hoti hai im not ai  but I'll try to listen better, understand you and improve my behaviour.<br><br>
  I don't expect you to forgive me immediately or reply before you're ready.....Take your time.... Your feelings matter, and I respect that... & i wnt ki apn phele jaise vibe kare youhhh are my soul sisterrr paglii....<br><br>
- <strong>I'm really, really sorry, Nehu. 🤍</strong><br><br>
- Yours,<br>Your AAYUSHH Bhai 🥺🎀
+ <strong>I'm really, really sorry, Nehu.</strong><br><br>
+ Yours,<br>Your Nalayak Bhai 🥺🎀
  </div>
 </section>
 
@@ -136,7 +161,7 @@ A bond should feel safe, kind and respectful. I'll do my part to make it that wa
 
 
 </main>
-<footer class="footer">Made with sincerity, by your Nalayak Bhai 🎀<br><span class="small">A little apology, with respect and no pressure.</span><br><button class="btn secondary" onclick="toggleMusic()" id="musicBtn">♫ Play soft instrumental</button></footer>
+<footer class="footer">Made with sincerity, by your Nalayak Bhai 🎀<br><span class="small">A little apology, with respect and no pressure.</span></footer>
 </div>
 <script>
 const typedText="Someone made a little corner of the internet just to say something from the heart…";let ti=0;
@@ -180,10 +205,7 @@ async function importVault(input){const f=input.files?.[0];if(!f)return;try{cons
 function lockVault(){vaultItems=[];vaultKey=null;document.getElementById('vaultGallery').innerHTML='';document.getElementById('vaultOpen').classList.add('hidden');document.getElementById('vaultLocked').classList.remove('hidden');document.getElementById('vaultPassword').value='';vaultMsg('Vault locked. Your encrypted device copy is saved.');}
 let vaultReady=restoreVault();
 
-// Gentle original synthesized instrumental; starts only after the visitor taps Play.
-let ctx=null,playing=false,timer=null,n=0;const melody=[261.63,329.63,392,329.63,293.66,349.23,440,349.23,261.63,329.63,392,440];
-function note(){if(!playing)return;const o=ctx.createOscillator(),g=ctx.createGain();o.type='sine';o.frequency.value=melody[n++%melody.length];g.gain.setValueAtTime(.0001,ctx.currentTime);g.gain.exponentialRampToValueAtTime(.035,ctx.currentTime+.12);g.gain.exponentialRampToValueAtTime(.0001,ctx.currentTime+1);o.connect(g);g.connect(ctx.destination);o.start();o.stop(ctx.currentTime+1.05)}
-async function toggleMusic(){if(!ctx)ctx=new(window.AudioContext||window.webkitAudioContext)();if(!playing){await ctx.resume();playing=true;note();timer=setInterval(note,650);document.getElementById('musicBtn').textContent='Ⅱ Pause instrumental'}else{playing=false;clearInterval(timer);document.getElementById('musicBtn').textContent='♫ Play soft instrumental'}}
+// Husn plays through the embedded official YouTube player above.
 // OPTIONAL acknowledgement: add a Google Apps Script Web App URL below.
 // The visitor is told what the button does. No visitor identity, location or browsing data is collected.
 const ACK_URL="https://script.google.com/macros/s/AKfycbySrl8aO9HmTFUNzSz_Ws-IANmjfbhb26R_o32wHqYVeMROdMd4WLVepy8sEuzhYUw/exec";
